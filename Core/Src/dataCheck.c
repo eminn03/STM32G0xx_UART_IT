@@ -1,14 +1,13 @@
 #include "../Inc/dataCheck.h"
-#include "../Inc/dataDefinitons.h"
 
 
 static uint16_t CCITT_16(uint8_t* rx_buff, uint8_t len);
 
 
-bool checkData(uint8_t* buff, uint8_t len){
+bool checkData(rawData_t* text){
 
-    return buff[DATA_IDX_DEV_ADDR] == DATA_DEV_ADDR && \
-                                    (((uint16_t)buff[DATA_IDX_CRC_MS]) << 8) + (uint16_t)buff[DATA_IDX_CRC_LS] == CCITT_16(buff, len - 3);
+    return text->value[DATA_IDX_DEV_ADDR] == DATA_DEV_ADDR && \
+                                    (((uint16_t)text->value[DATA_IDX_CRC_MS]) << 8) + (uint16_t)text->value[DATA_IDX_CRC_LS] == CCITT_16(text->value, text->len - 3);
 }
 
 static uint16_t CCITT_16(uint8_t* rx_buff, uint8_t len){

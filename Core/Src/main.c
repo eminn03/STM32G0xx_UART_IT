@@ -19,7 +19,9 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32g0xx_hal_gpio.h"
+#include "../Inc/scheduler.h"
 #include "../Inc/uartRx.h"
+#include "../Inc/uartTx.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -97,6 +99,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   uartRxInit(&huart2);
+  uartTxInit(&huart2);
 
   /* USER CODE END 2 */
 
@@ -107,6 +110,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+
+      scheduler();
   }
   /* USER CODE END 3 */
 }

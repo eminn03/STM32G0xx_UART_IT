@@ -1,6 +1,7 @@
 #ifndef DATA_DEFINITIONS_H
 #define DATA_DEFINITIONS_H
 
+#include <stdint.h>
 
 #define BUFFER_SIZE 9
 
@@ -22,6 +23,17 @@ typedef enum{
     DATA_IDX_END = 8
 
 }DATA_INDEX_t;
+
+
+typedef struct{
+    uint8_t priority;
+    uint16_t cmd;
+} parsedData_t;
+
+typedef struct{
+    uint8_t value[BUFFER_SIZE];
+    uint8_t len;
+} rawData_t;
 
 
 #endif

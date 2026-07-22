@@ -1,14 +1,14 @@
 #include "../Inc/pqueue.h"
 
 
-static int8_t pqueSlide(Data* arr, uint8_t target, uint8_t end);
+static int8_t pqueSlide(parsedData_t* arr, uint8_t target, uint8_t end);
 
 
-void pqueInit(PriorityQueue* qu){
+void pqueInit(PriorityQueue_t* qu){
     qu->index = 0;
 }
 
-uint8_t pqueEnqueue(PriorityQueue* qu, Data* data){
+uint8_t pqueEnqueue(PriorityQueue_t* qu, parsedData_t* data){
 
 	if(qu->index >= MAX_QUEUE_SIZE)
 		return 0;
@@ -25,29 +25,29 @@ uint8_t pqueEnqueue(PriorityQueue* qu, Data* data){
     return 0;
 }
 
-Data pqueDequeue(PriorityQueue* qu){
+parsedData_t pqueDequeue(PriorityQueue_t* qu){
 
     if(pqueIsEmpty(qu))
-        return (Data){0, 0};
+        return (parsedData_t){0, 0};
 
     qu->index--;
     return qu->queueArr[qu->index];
 }
 
-Data pquePeek(PriorityQueue* qu){
+parsedData_t pquePeek(PriorityQueue_t* qu){
 
 	if(pqueIsEmpty(qu))
-		return (Data){0, 0};
+		return (parsedData_t){0, 0};
 
 	return qu->queueArr[qu->index - 1];
 }
 
-bool pqueIsEmpty(PriorityQueue* qu){
+bool pqueIsEmpty(PriorityQueue_t* qu){
 	return qu->index <= 0;
 }
 
 
-static int8_t pqueSlide(Data* arr, uint8_t target, uint8_t end){
+static int8_t pqueSlide(parsedData_t* arr, uint8_t target, uint8_t end){
 
     if(end > MAX_QUEUE_SIZE - 2)
         return -1;

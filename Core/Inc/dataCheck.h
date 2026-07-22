@@ -3,9 +3,10 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include "../Inc/dataDefinitons.h"
 
 
-bool checkData(uint8_t* buff, uint8_t len);
+bool checkData(rawData_t* text);
 
 
 #endif
