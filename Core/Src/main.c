@@ -19,9 +19,10 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32g0xx_hal_gpio.h"
-#include "../Inc/scheduler.h"
+#include "../Inc/dispatcher.h"
 #include "../Inc/uartRx.h"
 #include "../Inc/uartTx.h"
+#include "../Inc/sysContext.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -101,6 +102,11 @@ int main(void)
   uartRxInit(&huart2);
   uartTxInit(&huart2);
 
+  sysContextInit();
+
+  dispatcherInit(sysContextGetTaskQueue());
+  
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -111,7 +117,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-      scheduler();
+      dispatcher();
   }
   /* USER CODE END 3 */
 }

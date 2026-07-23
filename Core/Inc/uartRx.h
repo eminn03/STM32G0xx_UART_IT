@@ -14,6 +14,7 @@ uint8_t uartRxGetDataLen();
 bool uartRxGetDataReady();
 void uartRxResetDataReady();
 rawData_t uartRxGetRawData();
+void uartRxTimeoutHandler();
 
 
 #endif

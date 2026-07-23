@@ -1,8 +1,6 @@
 #include "../Inc/uartRx.h"
 #include "stm32g070xx.h"
-#include "stm32g0xx_hal_gpio.h"
-#include "stm32g0xx_hal_uart.h"
-#include "stm32g0xx_it.h"
+#include "stm32g0xx_hal.h"
 
 
 static UART_HandleTypeDef* p_huart2;
@@ -23,10 +21,10 @@ void uartRxInit(UART_HandleTypeDef* huart2){
     p_huart2 = huart2;
     dataReady = false;
     rxBuffIndex = 0;
-
-    MODIFY_REG(p_huart2->Instance->RTOR, USART_RTOR_RTO, 30);
-    SET_BIT(p_huart2->Instance->CR2, USART_CR2_RTOEN);
-    ATOMIC_SET_BIT(p_huart2->Instance->CR1, USART_CR1_RTOIE);
+ 
+    HAL_UART_ReceiverTimeout_Config(p_huart2, 30);
+    HAL_UART_EnableReceiverTimeout(p_huart2);
+    __HAL_UART_ENABLE_IT(p_huart2, UART_IT_RTO);   
 
     HAL_UART_Receive_IT(p_huart2, &rxValue, 1);
 }
@@ -66,7 +64,6 @@ rawData_t uartRxGetRawData(){
 }
 
 
-
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
 
     uartRxAddToBuffer(rxValue);
@@ -74,12 +71,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
     HAL_UART_Receive_IT(p_huart2, &rxValue, 1);
 }
 
-void USART2_IRQHandler(){
-
-    HAL_UART_IRQHandler(p_huart2);
-
+void uartRxTimeoutHandler(){
+        
     if(__HAL_UART_GET_FLAG(p_huart2, UART_FLAG_RTOF)){
-
+    
         __HAL_UART_CLEAR_FLAG(p_huart2, UART_FLAG_RTOF);
 
         if(!dataReady)

@@ -55,6 +55,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/dataCheck.c
     Core/Src/pqueue.c
     Core/Src/queue.c
+    Core/Src/dataProc.c
+    Core/Src/sysContext.c
     # Add user sources here
 )
 
