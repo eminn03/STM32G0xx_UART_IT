@@ -12,7 +12,6 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
-
 # Define the build type
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Debug")
@@ -44,7 +43,8 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    Core/Src/scheduler.c
+    Core/Src/dispatcher.c
+    Core/Src/taskMgr.c
     Core/Src/uartRx.c
     Core/Src/uartTx.c
     Core/Src/main.c
@@ -57,6 +57,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/queue.c
     Core/Src/dataProc.c
     Core/Src/sysContext.c
+    Core/Src/ledHandler.c
+    Core/Src/restartHandler.c
     # Add user sources here
 )
 

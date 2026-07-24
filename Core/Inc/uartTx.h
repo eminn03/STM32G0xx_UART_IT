@@ -7,8 +7,8 @@
 
 
 void uartTxInit(UART_HandleTypeDef* huart2);
-void uartTxTransmitACK(rawData_t* text);
-void uartTxTransmitERR(rawData_t* text);
+void uartTxTransmitACK(rawData_t text);
+void uartTxTransmitERR(rawData_t text);
 
 
 #endif

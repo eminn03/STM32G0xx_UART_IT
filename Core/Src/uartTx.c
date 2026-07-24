@@ -10,14 +10,14 @@ void uartTxInit(UART_HandleTypeDef* huart2){
 }
 
 
-void uartTxTransmitACK(rawData_t* text){
+void uartTxTransmitACK(rawData_t text){
 
-    text->value[DATA_IDX_PRIO] = 0x01;
-    HAL_UART_Transmit(p_huart2, text->value , text->len, 50);
+    text.value[DATA_IDX_PRIO] = 0x01;
+    HAL_UART_Transmit(p_huart2, text.value , text.len, 50);
 }
 
-void uartTxTransmitERR(rawData_t* text){
+void uartTxTransmitERR(rawData_t text){
 
-    text->value[DATA_IDX_PRIO] = 0x00;
-    HAL_UART_Transmit(p_huart2, text->value , text->len, 50);
+    text.value[DATA_IDX_PRIO] = 0x00;
+    HAL_UART_Transmit(p_huart2, text.value , text.len, 50);
 }

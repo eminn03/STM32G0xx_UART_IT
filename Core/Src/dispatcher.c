@@ -27,14 +27,14 @@ void dispatcher(){
 
         if(!checkData(&text)){
 
-           uartTxTransmitERR(&text);
+           uartTxTransmitERR(text);
            return;
         }
 
-        uartTxTransmitACK(&text);
-        
-        data = dataProcParseData(&text);
+        uartTxTransmitACK(text);
 
+        data = dataProcParseData(&text);
+        
         pqueEnqueue(p_taskQueue, &data);
 
     }

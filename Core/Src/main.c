@@ -20,6 +20,7 @@
 #include "main.h"
 #include "stm32g0xx_hal_gpio.h"
 #include "../Inc/dispatcher.h"
+#include "../Inc/taskMgr.h"
 #include "../Inc/uartRx.h"
 #include "../Inc/uartTx.h"
 #include "../Inc/sysContext.h"
@@ -105,6 +106,7 @@ int main(void)
   sysContextInit();
 
   dispatcherInit(sysContextGetTaskQueue());
+  taskMgrInit(sysContextGetTaskQueue());
   
 
   /* USER CODE END 2 */
@@ -118,6 +120,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 
       dispatcher();
+      taskMgr();
   }
   /* USER CODE END 3 */
 }
