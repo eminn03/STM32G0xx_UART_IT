@@ -4,7 +4,6 @@
 
 
 static UART_HandleTypeDef* p_huart2;
-
 static rawData_t rxData;
 
 static uint8_t rxValue;
@@ -22,7 +21,7 @@ void uartRxInit(UART_HandleTypeDef* huart2){
     dataReady = false;
     rxBuffIndex = 0;
  
-    HAL_UART_ReceiverTimeout_Config(p_huart2, 30);
+    HAL_UART_ReceiverTimeout_Config(p_huart2, 300000);
     HAL_UART_EnableReceiverTimeout(p_huart2);
     __HAL_UART_ENABLE_IT(p_huart2, UART_IT_RTO);   
 
@@ -37,25 +36,6 @@ bool uartRxGetDataReady(){
 void uartRxResetDataReady(){
 
     dataReady = false;
-}
-
-const uint8_t* uartRxGetBuffer(){
-
-    return rxData.value;
-}
-
-int8_t uartRxSetBufferValue(uint8_t index, uint8_t value){
-
-    if(index >= rxData.len)
-        return -1;
-
-    rxData.value[index] = value;
-    return 0;
-}
-
-uint8_t uartRxGetDataLen(){
-
-    return rxData.len;
 }
 
 rawData_t uartRxGetRawData(){

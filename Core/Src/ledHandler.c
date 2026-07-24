@@ -18,52 +18,28 @@ void ledOFF(){
 
 bool ledBlink(uint8_t count, uint16_t delay){
 
-	typedef enum{
-		LED_INIT,
-		LED_HIGH,
-		LED_LOW
-	} ledState;
-
-	static ledState state = LED_INIT;
 	static uint8_t blinkCount = 0;
-	static uint16_t timer = 0;
+	static uint32_t timer = 0;
 
     if(resetRequired){
 
         resetRequired = false;
-        state = LED_INIT;
         blinkCount = 0;
         timer = 0;
     }
 
-	if(state != LED_INIT)
+	if(timer != 0 || blinkCount != 0)
 		if(HAL_GetTick() - timer < delay)
 			return true;
 
 	timer = HAL_GetTick();
 
-	switch (state){
+    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+    blinkCount++;
 
-		case LED_INIT:
-			state = LED_HIGH;
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
-			break;
+	if(blinkCount > count*2){
 
-		case LED_HIGH:
-			state = LED_LOW;
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
-			break;
-
-		case LED_LOW:
-			state = LED_HIGH;
-			blinkCount++;
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
-			break;
-	}
-
-	if(blinkCount >= count){
-
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
         return false;
 	}
 
