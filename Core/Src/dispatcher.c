@@ -27,11 +27,11 @@ void dispatcher(){
 
         if(!checkData(&text)){
 
-           uartTxTransmitERR(text);
+           uartTxTransmitERR(&text);
            return;
         }
 
-        uartTxTransmitACK(text);
+        uartTxTransmitACK(&text);
 
         data = dataProcParseData(&text);
         
