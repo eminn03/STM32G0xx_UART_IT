@@ -32,21 +32,21 @@ void uartTxTransmitACK(rawData_t* text){
     rawText = *text;
     rawText.value[DATA_IDX_PRIO] = TX_ACK_SIGN;
 
-    if(queIsEmpty(&txQueue))
-        uartTxTransmitText(&rawText);
-    else
+    if(sysContextGetIsTxBusy())
         queEnqueue(&txQueue, &rawText);
+    else
+        uartTxTransmitText(&rawText);
 }
 
 void uartTxTransmitERR(rawData_t* text){
 
     rawText = *text;
     rawText.value[DATA_IDX_PRIO] = TX_ERR_SIGN;
-
-    if(queIsEmpty(&txQueue))
-        uartTxTransmitText(&rawText);
-    else
+    
+    if(sysContextGetIsTxBusy())
         queEnqueue(&txQueue, &rawText);
+    else
+        uartTxTransmitText(&rawText);
 }
 
 
