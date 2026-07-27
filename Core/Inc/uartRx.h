@@ -8,9 +8,6 @@
 
 
 void uartRxInit(UART_HandleTypeDef* huart2);
-int8_t uartRxSetBufferValue(uint8_t index, uint8_t value);
-const uint8_t* uartRxGetBuffer();
-uint8_t uartRxGetDataLen();
 bool uartRxGetDataReady();
 void uartRxResetDataReady();
 rawData_t uartRxGetRawData();

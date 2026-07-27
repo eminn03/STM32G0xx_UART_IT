@@ -40,7 +40,11 @@ void uartRxResetDataReady(){
 
 rawData_t uartRxGetRawData(){
 
-    return rxData;
+    __disable_irq();
+    rawData_t copyData = rxData;
+    __enable_irq();
+
+    return copyData;
 }
 
 
