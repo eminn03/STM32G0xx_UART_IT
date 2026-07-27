@@ -3,6 +3,8 @@
 
 static PriorityQueue_t taskQueue;
 
+static bool isTxBusy = false;
+
 
 void sysContextInit(){
 
@@ -13,4 +15,14 @@ void sysContextInit(){
 PriorityQueue_t* sysContextGetTaskQueue(){
 
     return &taskQueue;
+}
+
+bool sysContextGetIsTxBusy(){
+
+    return isTxBusy;
+}
+
+void sysContextSetIsTxBusy(bool isBusy){
+
+    isTxBusy = isBusy;
 }

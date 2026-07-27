@@ -6,6 +6,8 @@
 
 void sysContextInit();
 PriorityQueue_t* sysContextGetTaskQueue();
+bool sysContextGetIsTxBusy();
+void sysContextSetIsTxBusy(bool isBusy);
 
 
 #endif
